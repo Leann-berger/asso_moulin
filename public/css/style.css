@@ -1,0 +1,159 @@
+
+:root {
+    --green: #AAEDA8;
+    --yellow: #FFF294;
+    --highlight: #FFE83F;
+    --blue: #A3BDFF;
+    --night: #070C1A;
+    --background: #FFDDC5;
+
+    --font-text: "Trebuchet MS", sans-serif;
+    --font-title: "Patrick Hand", cursive;
+}
+
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--night);
+    font-family: var(--font-text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* main section (prend toute la place restante entre footer et header) */
+
+main {
+    flex: 1;
+}
+
+
+/* Titres */
+
+h1, h2, h3 {
+    font-family: var(--font-title);
+}
+
+
+/* Image */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Lien */
+
+a {
+    color: inherit;
+}
+
+
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 2%;
+    background-color: var(--night);
+    color: var(--yellow);
+}
+
+
+/* Nom de l'association */
+
+.brand {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* Navigation principale */
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.6rem, 2vw, 2rem);
+}
+
+header nav a {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+
+/* Page active */
+
+header nav a[aria-current="page"] {
+    color: var(--highlight);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+
+
+
+/* Footer */
+
+footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 1rem 2%;
+    background-color: var(--night);
+    color: var(--yellow);
+    font-size: 0.85rem;
+}
+
+
+/* responsive */
+
+@media (max-width: 720px) {
+
+    /* Header */
+
+    header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.7rem 1rem;
+    }
+
+    .brand {
+        font-size: 1.7rem;
+    }
+
+    header nav {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    header nav a {
+        padding: 0.5rem;
+    }
+
+    /* Footer */
+
+    footer {
+        gap: 1rem;
+        font-size: 0.75rem;
+    }
+
+}

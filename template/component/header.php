@@ -1,3 +1,4 @@
+<header>
  <a class="brand" href="/">Le MOULIN</a>
 
     <!-- Bouton du menu mobile -->
