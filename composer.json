@@ -1,0 +1,13 @@
+{
+    "name": "association/asso-moulin",
+    "description": "Site internet de l'association du Moulin",
+    "type": "project",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
