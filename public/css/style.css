@@ -30,10 +30,14 @@ body {
 }
 
 
-/* main section (prend toute la place restante entre footer et header) */
+/* main section */
 
 main {
     flex: 1;
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+    padding: clamp(1rem, 5vh, 3rem) 2%;
 }
 
 
@@ -41,6 +45,17 @@ main {
 
 h1, h2, h3 {
     font-family: var(--font-title);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0.2rem 0 1rem;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.4rem;
 }
 
 
@@ -88,6 +103,8 @@ header {
 
 header nav {
     display: flex;
+    flex: 1;
+    justify-content: space-evenly;
     flex-wrap: wrap;
     gap: clamp(0.6rem, 2vw, 2rem);
 }
@@ -105,6 +122,58 @@ header nav a[aria-current="page"] {
     color: var(--highlight);
     text-decoration: underline;
     text-underline-offset: 0.35em;
+}
+
+
+
+/* Contenue en cadre */
+
+.panel {
+    border: 2px solid var(--night);
+    border-radius: 5px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+
+
+/* repartition dans le cadre cadre */
+
+.split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+
+
+/* Image dans le cadre */
+
+.gallery {
+    position: relative;
+    min-width: 0;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+
+/* Couleurs des cadres */
+
+.blue {
+    background-color: var(--blue);
+}
+
+.yellow {
+    background-color: var(--yellow);
+}
+
+.green {
+    background-color: var(--green);
 }
 
 
@@ -140,6 +209,7 @@ footer {
     }
 
     header nav {
+        flex: none;
         width: 100%;
         flex-direction: column;
         gap: 0.4rem;
@@ -154,6 +224,26 @@ footer {
     footer {
         gap: 1rem;
         font-size: 0.75rem;
+    }
+
+
+    /* Contenue principale */
+
+    main {
+        padding: 1rem;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .home .gallery {
+        grid-row: 1;
     }
 
 }
