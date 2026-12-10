@@ -192,6 +192,74 @@ footer {
 }
 
 
+
+/* Accessibilité */
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+
+/* Lien d'évitement */
+
+.skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.skip:focus {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: var(--yellow);
+    color: var(--night);
+    padding: 1rem;
+    z-index: 10;
+}
+
+
+/* Focus lors de la navigation clavier */
+
+:focus-visible {
+    outline: 2px solid var(--night);
+    outline-offset: 4px;
+}
+
+header :focus-visible, footer :focus-visible {
+    outline-color: var(--yellow);
+}
+
+
+
+
+/* Bouton burger menu mobile */
+
+.menu {
+    background-color: var(--yellow);
+    color: var(--night);
+    border: 2px solid var(--night);
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+
+/* Masquage des éléments */
+
+[hidden] {
+    display: none !important;
+}
+
+
+
 /* responsive */
 
 @media (max-width: 720px) {
