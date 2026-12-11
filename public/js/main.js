@@ -1,3 +1,5 @@
+// MENU BURGER
+
 // Récupération des éléments du menu
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#navigation');
@@ -23,3 +25,69 @@ mobile.addEventListener('change', updateMenu);
 
 // Initialisation du menu
 updateMenu();
+
+
+
+
+
+
+//CARROUSSEL
+
+// Récupération des galeries
+const galleries = document.querySelectorAll('.gallery');
+
+// Initialisation de chaque galerie
+galleries.forEach(function (gallery) {
+
+    // Récupération des éléments
+    const slides = gallery.querySelectorAll('.slide');
+    const prev = gallery.querySelector('.prev');
+    const next = gallery.querySelector('.next');
+    const status = gallery.querySelector('.sr');
+
+    // Position de l'image actuelle
+    let index = 0;
+
+    // Vérification du nombre d'images
+    if (slides.length <= 1) {
+        return;
+    }
+
+    // Affichage des boutons
+    prev.hidden = false;
+    next.hidden = false;
+
+    // Affichage de l'image actuelle
+    function showSlide() {
+        slides.forEach((slide, i) => {
+            slide.hidden = i !== index;
+        });
+
+        status.textContent = `Image ${index + 1} sur ${slides.length}`;
+    }
+
+    // Image précédente
+    prev.addEventListener('click', function () {
+        index--;
+
+        if (index < 0) {
+            index = slides.length - 1;
+        }
+
+        showSlide();
+    });
+
+    // Image suivante
+    next.addEventListener('click', function () {
+        index++;
+
+        if (index >= slides.length) {
+            index = 0;
+        }
+
+        showSlide();
+    });
+
+    // Initialisation du carrousel
+    showSlide();
+});

@@ -162,6 +162,28 @@ header nav a[aria-current="page"] {
 }
 
 
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--yellow);
+    color: var(--night);
+    border: 2px solid var(--night);
+    border-radius: 5px;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.prev {
+    left: 0;
+}
+
+.next {
+    right: 0;
+}
+
+
 /* Couleurs des cadres */
 
 .blue {
