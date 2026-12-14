@@ -37,7 +37,7 @@ updateMenu();
 const galleries = document.querySelectorAll('.gallery');
 
 // Initialisation de chaque galerie
-galleries.forEach(function (gallery) {
+galleries.forEach((gallery) =>{
 
     // Récupération des éléments
     const slides = gallery.querySelectorAll('.slide');
@@ -67,7 +67,7 @@ galleries.forEach(function (gallery) {
     }
 
     // Image précédente
-    prev.addEventListener('click', function () {
+    prev.addEventListener('click',() =>{
         index--;
 
         if (index < 0) {
@@ -78,7 +78,7 @@ galleries.forEach(function (gallery) {
     });
 
     // Image suivante
-    next.addEventListener('click', function () {
+    next.addEventListener('click',() =>{
         index++;
 
         if (index >= slides.length) {
@@ -90,4 +90,41 @@ galleries.forEach(function (gallery) {
 
     // Initialisation du carrousel
     showSlide();
+});
+
+
+
+// AGRANDISSEMENT DES IMAGE DU CAROUSSEL
+
+
+// Récupération des éléments
+const lightbox = document.querySelector('.lightbox');
+const lightboxImage = lightbox.querySelector('img');
+const close = lightbox.querySelector('.close');
+
+// Récupération des liens des galeries
+const imageLinks = document.querySelectorAll('.gallery .slide');
+
+// Ouverture de la fenêtre modale
+imageLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+
+        lightboxImage.src = link.href;
+        lightboxImage.alt = link.querySelector('img').alt;
+
+        lightbox.showModal();
+    });
+});
+
+// Fermeture de la fenêtre
+close.addEventListener('click', () => {
+    lightbox.close();
+});
+
+// Fermeture lors d'un clic en dehors de l'image
+lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+        lightbox.close();
+    }
 });

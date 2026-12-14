@@ -27,6 +27,12 @@
     <!-- footer -->
     <?php include __DIR__ . '/component/footer.php'; ?>
 
+    <!-- Fenetre agrandissement des images du carrousel-->
+    <dialog class="lightbox">
+        <button class="close" type="button" aria-label="Fermer l'image">✕</button>
+        <img alt="">
+    </dialog>
+
 </body>
 
 </html>
