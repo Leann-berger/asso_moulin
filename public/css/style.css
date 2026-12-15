@@ -321,6 +321,70 @@ header :focus-visible, footer :focus-visible {
 
 
 
+/* Navigation interne des pages */
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4rem;
+    margin-bottom: 2rem;
+}
+
+.tabs a {
+    border: 2px solid var(--night);
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Navigation persistante de la page Lieu */
+
+.lieu .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background-color: var(--background);
+    padding: 1.5rem 0;
+}
+
+
+/* Espacement des sections de la page Lieu */
+
+.lieu .panel {
+    margin: 3rem 5%;
+    padding: 2rem;
+    scroll-margin-top: 9rem;
+}
+
+/* Dimensions des images */
+
+.lieu .gallery img {
+    max-height: 45vh;
+    object-fit: contain;
+}
+
+/* Section sans bordure */
+
+.plain {
+    border: 0;
+}
+
+
+/* Bouton de retour en haut de page */
+
+.tabs .back-top {
+    background-color: var(--yellow);
+    font-size: 1.5rem;
+    min-width: 44px;
+}
+
+
 /* responsive */
 
 @media (max-width: 720px) {
@@ -373,6 +437,28 @@ header :focus-visible, footer :focus-visible {
 
     .home .gallery {
         grid-row: 1;
+    }
+
+
+    .tabs {
+        justify-content: flex-start;
+        gap: 0.5rem;
+    }
+
+
+    .lieu .tabs {
+        gap: 0.75rem;
+        padding: 1rem 0;
+    }
+
+    .lieu .panel {
+        margin: 2rem 0;
+        padding: 1rem;
+        scroll-margin-top: 12rem;
+    }
+
+    .lieu .gallery img {
+        max-height: none;
     }
 
 }

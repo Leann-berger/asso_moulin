@@ -21,7 +21,7 @@
 
     <!-- Contenu principal -->
     <main id="main">
-        <?php include __DIR__ . '/template_accueil.php'; ?>
+        <?php include __DIR__ . '/template_lieu.php'; ?>
     </main>
 
     <!-- footer -->
