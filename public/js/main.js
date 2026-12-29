@@ -128,3 +128,42 @@ lightbox.addEventListener('click', (event) => {
         lightbox.close();
     }
 });
+
+
+
+
+// Récupération du calendrier
+const calendarElement = document.querySelector('#calendar');
+
+// Vérification de la présence du calendrier
+if (calendarElement) {
+
+    // Configuration du calendrier
+    const calendar = new FullCalendar.Calendar(calendarElement, {
+        initialView: 'dayGridMonth',
+        locale: 'fr',
+        firstDay: 1,
+
+        // Événements fictifs
+        events: [
+            {
+                title: 'Sortie de résidence',
+                start: '2026-12-29',
+                url: '/evenement/1'
+            },
+            {
+                title: 'Concert',
+                start: '2026-12-30',
+                url: '/evenement/2'
+            },
+            {
+                title: 'Stage de théâtre',
+                start: '2026-12-31',
+                url: '/evenement/3'
+            }
+        ]
+    });
+
+    // Affichage du calendrier
+    calendar.render();
+}

@@ -161,6 +161,29 @@ header nav a[aria-current="page"] {
     object-fit: cover;
 }
 
+/* Présentation des résidences et stages */
+
+.presentation {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* Galerie panoramique */
+
+.collage {
+    width: 95%;
+    margin: 0 auto;
+}
+
+.collage img {
+    aspect-ratio: 3 / 1;
+}
+
+
+/* boutton de navigation du carroussel */
 
 .prev, .next {
     position: absolute;
@@ -385,6 +408,65 @@ header :focus-visible, footer :focus-visible {
 }
 
 
+
+/* Informations destinées aux artistes */
+
+.artistes {
+    align-items: start;
+    padding: 1.5rem;
+    gap: 2rem;
+}
+
+.artistes .panel {
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.artistes .panel p {
+    margin: 0;
+}
+
+
+/* Personnalisation du calendrier */
+
+.fc {
+    --fc-page-bg-color: var(--blue);
+    --fc-border-color: var(--night);
+    --fc-today-bg-color: var(--night);
+
+    --fc-event-bg-color: var(--yellow);
+    --fc-event-border-color: var(--night);
+    --fc-event-text-color: var(--night);
+}
+
+.fc .fc-scrollgrid {
+    background-color: var(--blue);
+}
+
+/* Mise en évidence du jour actuel */
+
+.fc .fc-day-today {
+    color: var(--background);
+}
+
+.fc .fc-day-today a {
+    color: var(--background);
+}
+
+
+
+/* Affichage des événements */
+
+.fc .fc-daygrid-event {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.fc .fc-day-today .fc-daygrid-event {
+    color: var(--night);
+}
+
 /* responsive */
 
 @media (max-width: 720px) {
@@ -459,6 +541,21 @@ header :focus-visible, footer :focus-visible {
 
     .lieu .gallery img {
         max-height: none;
+    }
+
+
+    .presentation {
+        min-height: auto;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .collage {
+        width: 100%;
+    }
+
+    .collage img {
+        aspect-ratio: 4 / 3;
     }
 
 }

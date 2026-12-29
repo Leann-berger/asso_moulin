@@ -8,6 +8,12 @@
     <title>Accueil | Le Moulin</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
     <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Bibliothèque FullCalendar -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js" defer></script>
+    <!-- Traductions de FullCalendar -->
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales-all.global.min.js" defer></script>
+
     <script src="/js/main.js" defer></script>
 </head>
 
@@ -21,7 +27,7 @@
 
     <!-- Contenu principal -->
     <main id="main">
-        <?php include __DIR__ . '/template_lieu.php'; ?>
+        <?php include __DIR__ . '/template_evenements.php'; ?>
     </main>
 
     <!-- footer -->
